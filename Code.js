@@ -11,7 +11,11 @@ const STUDENT_HEADERS = [
 ];
 
 function doGet(e) {
-  if (e.pathInfo === "/posts") {
+  // 경로(/exec/posts)는 비로그인 호출 시 구글 로그인으로 리다이렉트되므로
+  // 쿼리 파라미터로 구분한다: .../exec?path=posts
+  const path = e.parameter && e.parameter.path;
+
+  if (path === "posts") {
     return getPosts();
   }
 
